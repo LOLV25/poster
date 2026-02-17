@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Algo Especial ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Playfair+Display:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #f7e7dc;
+            --accent: #d4a5a5;
+            --dark: #6b4e4e;
+            --light: #fff9f5;
+            --gold: #d4af37;
+            --rose: #ffb7c5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--light) 50%, #ffd4e5 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+            padding: 40px 20px;
+        }
+
+        /* Animated background particles */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: float 15s infinite;
+            opacity: 0.3;
+        }
+
+        .particle:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, var(--rose), transparent);
+            top: 10%;
+            left: 15%;
+            animation-delay: 0s;
+        }
+
+        .particle:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, var(--accent), transparent);
+            top: 70%;
+            left: 80%;
+            animation-delay: 3s;
+        }
+
+        .particle:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, var(--gold), transparent);
+            top: 40%;
+            left: 5%;
+            animation-delay: 6s;
+        }
+
+        .particle:nth-child(4) {
+            width: 70px;
+            height: 70px;
+            background: radial-gradient(circle, var(--rose), transparent);
+            top: 80%;
+            left: 20%;
+            animation-delay: 9s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0) scale(1); }
+            25% { transform: translateY(-30px) translateX(20px) scale(1.1); }
+            50% { transform: translateY(-60px) translateX(-10px) scale(0.9); }
+            75% { transform: translateY(-30px) translateX(15px) scale(1.05); }
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 
+                0 30px 90px rgba(107, 78, 78, 0.15),
+                0 0 0 1px rgba(255, 255, 255, 0.8);
+            position: relative;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 1.5s ease-out;
+            margin: 20px auto;
+        }
+
+        @keyframes fadeIn {
+            from { 
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Decorative corners */
+        .corner {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border: 2px solid var(--gold);
+            opacity: 0.4;
+        }
+
+        .corner.top-left {
+            top: 20px;
+            left: 20px;
+            border-right: none;
+            border-bottom: none;
+            animation: cornerPulse 3s ease-in-out infinite;
+        }
+
+        .corner.top-right {
+            top: 20px;
+            right: 20px;
+            border-left: none;
+            border-bottom: none;
+            animation: cornerPulse 3s ease-in-out infinite 0.5s;
+        }
+
+        .corner.bottom-left {
+            bottom: 20px;
+            left: 20px;
+            border-right: none;
+            border-top: none;
+            animation: cornerPulse 3s ease-in-out infinite 1s;
+        }
+
+        .corner.bottom-right {
+            bottom: 20px;
+            right: 20px;
+            border-left: none;
+            border-top: none;
+            animation: cornerPulse 3s ease-in-out infinite 1.5s;
+        }
+
+        @keyframes cornerPulse {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: slideDown 1s ease-out 0.3s both;
+        }
+
+        @keyframes slideDown {
+            from { 
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 56px;
+            color: var(--dark);
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--accent);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        .photo-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto 30px;
+            margin-top: 40px;
+            animation: scaleIn 1.2s ease-out 0.6s both;
+        }
+
+        @keyframes scaleIn {
+            from { 
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to { 
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .photo-frame {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 
+                0 20px 60px rgba(107, 78, 78, 0.2),
+                0 0 0 12px var(--light),
+                0 0 0 14px var(--gold);
+            transform: rotate(-1deg);
+            transition: all 0.5s ease;
+        }
+
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.02);
+            box-shadow: 
+                0 30px 80px rgba(107, 78, 78, 0.3),
+                0 0 0 12px var(--light),
+                0 0 0 14px var(--gold);
+        }
+
+        .photo-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.3) 0%,
+                transparent 50%,
+                rgba(212, 175, 55, 0.1) 100%
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: brightness(1.05) contrast(1.05);
+        }
+
+        /* Floating hearts */
+        .hearts {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+        }
+
+        .heart {
+            font-size: 30px;
+            color: var(--rose);
+            animation: heartFloat 2s ease-in-out infinite;
+            opacity: 0.8;
+        }
+
+        .heart:nth-child(1) { animation-delay: 0s; }
+        .heart:nth-child(2) { animation-delay: 0.3s; }
+        .heart:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes heartFloat {
+            0%, 100% { 
+                transform: translateY(0) scale(1);
+                opacity: 0.8;
+            }
+            50% { 
+                transform: translateY(-15px) scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        .message {
+            text-align: center;
+            animation: fadeInUp 1.5s ease-out 0.9s both;
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message p {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--dark);
+            line-height: 1.6;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+
+        .sparkles {
+            position: absolute;
+            font-size: 20px;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        .sparkle1 { top: 15%; right: 10%; animation-delay: 0s; }
+        .sparkle2 { top: 25%; left: 8%; animation-delay: 0.5s; }
+        .sparkle3 { bottom: 20%; right: 12%; animation-delay: 1s; }
+        .sparkle4 { bottom: 30%; left: 10%; animation-delay: 1.5s; }
+
+        @keyframes sparkle {
+            0%, 100% { 
+                opacity: 0;
+                transform: scale(0) rotate(0deg);
+            }
+            50% { 
+                opacity: 1;
+                transform: scale(1) rotate(180deg);
+            }
+        }
+
+        .signature {
+            text-align: center;
+            margin-top: 30px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 32px;
+            color: var(--accent);
+            animation: fadeInUp 1.8s ease-out 1.2s both;
+        }
+
+        /* Mobile responsive styles */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            .container {
+                padding: 30px 20px;
+                border-radius: 20px;
+                max-width: 95%;
+            }
+
+            .title {
+                font-size: 42px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+                letter-spacing: 3px;
+            }
+
+            .header {
+                margin-bottom: 25px;
+            }
+
+            .photo-container {
+                max-width: 100%;
+                margin-bottom: 25px;
+            }
+
+            .photo-frame {
+                box-shadow: 
+                    0 15px 40px rgba(107, 78, 78, 0.2),
+                    0 0 0 8px var(--light),
+                    0 0 0 10px var(--gold);
+                                margin-top: 80px;
+
+            }
+
+            .hearts {
+                top: -25px;
+                gap: 15px;
+            }
+
+            .heart {
+                font-size: 24px;
+            }
+
+            .message p {
+                font-size: 18px;
+                line-height: 1.5;
+            }
+
+            .signature {
+                font-size: 28px;
+                margin-top: 25px;
+            }
+
+            .corner {
+                width: 50px;
+                height: 50px;
+            }
+
+            .corner.top-left,
+            .corner.top-right {
+                top: 15px;
+            }
+
+            .corner.bottom-left,
+            .corner.bottom-right {
+                bottom: 15px;
+            }
+
+            .corner.top-left,
+            .corner.bottom-left {
+                left: 15px;
+            }
+
+            .corner.top-right,
+            .corner.bottom-right {
+                right: 15px;
+            }
+
+            .particle {
+                display: none;
+            }
+
+            .sparkles {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px 15px;
+            }
+
+            .title {
+                font-size: 36px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+                letter-spacing: 2px;
+            }
+
+            .message p {
+                font-size: 16px;
+            }
+
+            .signature {
+                font-size: 24px;
+            }
+
+            .corner {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        /* Glowing effect on hover */
+        .container:hover {
+            box-shadow: 
+                0 30px 90px rgba(107, 78, 78, 0.2),
+                0 0 60px rgba(212, 165, 165, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.8);
+        }
+    </style>
+</head>
+<body>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <div class="container">
+        <div class="corner top-left"></div>
+        <div class="corner top-right"></div>
+        <div class="corner bottom-left"></div>
+        <div class="corner bottom-right"></div>
+
+        <div class="sparkles sparkle1">✨</div>
+        <div class="sparkles sparkle2">✨</div>
+        <div class="sparkles sparkle3">✨</div>
+        <div class="sparkles sparkle4">✨</div>
+
+        <div class="header">
+            <h1 class="title">Hermosa</h1>
+            <p class="subtitle">Un pequeño Poster para ti ☺️</p>
+        </div>
+
+        <div class="photo-container">
+            <div class="hearts">
+                <span class="heart">💝</span>
+                <span class="heart">💖</span>
+                <span class="heart">💝</span>
+            </div><br><br>
+            <div class="photo-frame">
+                <img src="./images/ap.png" alt="Ella">
+            </div>
+        </div>
+
+        <div class="message">
+            <p>
+                ¡Hoy te levantaste radiante! 🌟<br>
+                Se nota que el día me la trató bien, bueno todos los dias ☺️<br>
+                y tu sonrisa lo dice todo, cada momento.
+            </p>
+            <p style="font-size: 18px; margin-top: 20px; color: var(--accent);">
+                Que todos tus días sean así de bonitos ✨
+            </p>
+        </div>
+
+        <div class="signature">
+            Con cariño Luis Olvera TQM 💕
+        </div>
+    </div>
+</body>
+</html>
